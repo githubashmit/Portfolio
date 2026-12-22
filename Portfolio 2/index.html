@@ -1,303 +1,249 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Ashmit Prajapati Portfolio</title>
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ashmit Prajapati's portfolio of full-stack web development, computer vision, and machine learning projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ashmit Prajapati | Software Developer">
+  <meta property="og:description" content="Full-stack and computer vision projects, technical skills, and academic background.">
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <title>Ashmit Prajapati | Developer Portfolio</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/script.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="Ashmit Prajapati, home">AP<span>.</span></a>
+      <nav id="primary-navigation" class="navigation" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+        <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a>
+        <a href="#certifications">Certifications</a><a href="#github">GitHub</a>
+        <a href="#resume">Resume</a><a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>☰ <span>Menu</span></button>
+      <button class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false" hidden>☀</button>
+    </div>
+  </header>
 
-<div class="container">
-  <!-- ==================== NAVIGATION ==================== -->
-  <nav id="header">
-    <div class="nav-logo">
-      <p class="nav-name">A</p> <!-- Replace "A" with initials or logo -->
-    </div>
-    <div class="nav-menu" id="myNavMenu">
-      <ul class="nav_menu_list">
-        <li class="nav_list"><a href="#home" class="nav-link active-link">Home</a></li>
-        <li class="nav_list"><a href="#about" class="nav-link">About</a></li>
-        <li class="nav_list"><a href="#projects" class="nav-link">Projects</a></li>
-        <li class="nav_list"><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-    </div>
-    <div class="mode">
-      <div class="moon-sun" id="toggle-switch">
-        <i class="fa fa-moon" id="moon"></i>
-        <i class="fa fa-sun" id="sun"></i>
-      </div>
-    </div>
-    <div class="nav-menu-btn">
-      <i class="uil uil-bars" onclick="myMenuFunction()"></i>
-    </div>
-  </nav>
-
-  <!-- ==================== HOME ==================== -->
-  <main class="wrapper">
-    <section class="featured-box" id="home">
-      <div class="featured-text">
-        <div class="hello"><p>Hello, I'm</p></div>
-        <div class="featured-name"><span class="typedText"></span></div>
-        <div class="featured-text-info">
-          <p>Python | Java | C++ | Web Development | Machine Learning | Money Banking and financial Services</p>
+  <main class="shell">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Developer portfolio</p>
+        <h1 id="hero-title">Ashmit <span>Prajapati.</span></h1>
+        <p class="hero-role" data-typing>Software Developer | Full Stack Developer | Machine Learning Enthusiast</p>
+        <p class="hero-summary">I'm a Computer Science and Engineering graduate from Lovely Professional University with an academic background in machine learning and AI. I enjoy building practical applications and solving real-world problems through code.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" data-resume-link href="./assets/resume.pdf" download="Ashmit_Prajapati_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="featured-text-btn">
-          
-          <a href="Ashmit_Prajapati_Resume_New.pdf" download class="btn">Download CV <i class="uil uil-file-alt"></i></a>
-        </div>
-        <!-- ==================== SOCIAL LINKS ==================== -->
-        <div class="social_icons">
-          <!-- Add your GitHub, LinkedIn, Instagram, Behance links -->
-          <a href="https://github.com/githubashmit" target="_blank" class="icon"><i class="uil uil-github-alt"></i></a>
-          <a href="https://www.linkedin.com/in/ashmitprajapati/" target="_blank" class="icon"><i class="uil uil-linkedin-alt"></i></a>
-          <a href="https://www.instagram.com/github._.1007._?igsh=cDRxYzJvN2hnYmIy" target="_blank" class="icon"><i class="uil uil-instagram"></i></a>
-          <!-- <a href="#" target="_blank" class="icon"><i class="uil uil-behance-alt"></i></a> -->
+        <div class="socials">
+          <a href="https://github.com/githubashmit">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/ashmitprajapati/">LinkedIn ↗</a>
+          <a href="mailto:ashmitgithub@gmail.com">Email ↗</a>
+          <a href="https://www.instagram.com/github._.1007._?igsh=cDRxYzJvN2hnYmIy">Instagram ↗</a>
         </div>
       </div>
-
-      <div class="featured-image">
-        <div class="image">
-          <img src="Ashmit(passport).jpg" alt="Ashmit Prajapati">
-        </div>
+      <div class="portrait">
+        <img src="./assets/images/ashmit-prajapati.jpg" alt="Portrait of Ashmit Prajapati" fetchpriority="high">
       </div>
     </section>
 
-    <!-- ==================== ABOUT ==================== -->
-    <section class="section" id="about">
-      <div class="top-header">
-        <h1>About Me</h1>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <header class="section-heading">
+        <p class="eyebrow">Background</p>
+        <h2 id="about-title">About me</h2>
+      </header>
+      <div class="about-grid">
+        <div class="panel">
+          <h3>From coursework to working applications</h3>
+          <p>I studied software engineering, machine learning, and AI at Lovely Professional University. My projects span full-stack web development and computer vision, and I keep building to deepen my skills in both areas.</p>
+        </div>
+        <figure class="panel about-portrait">
+          <img src="./assets/images/ashmit-prajapati.jpg" alt="Ashmit Prajapati" loading="lazy" width="120" height="120">
+          <figcaption>B.Tech Computer Science and Engineering · Class of 2026</figcaption>
+        </figure>
       </div>
-      <div class="row">
-        <div class="col">
-          <div class="about-info">
-            <figure class="about-me">
-              <figcaption>
-                <img src="Ashmit(passport).jpg" alt="Profile Picture" class="profile" />
-                <h2>AI & ML Enthusiast</h2>
-                <p>
-                  🎓 BTech CSE | 🤖 Machine Learning Enthusiast | 💰 Banking & Finance Minor | 🚀 AI & Fintech Explorer
-Hi 👋 I’m Ashmit Prajapati
-💡 I’m passionate about leveraging Artificial Intelligence & Data Science to solve real-world problems, especially in finance & fintech. From building ML models 🧠 to exploring data-driven insights 📊, I enjoy creating innovative solutions that can enhance financial services.
-✨ What drives me:
-🤖 Exploring AI & Machine Learning
-📊 Data Analysis & Predictive Modeling
-💳 AI Applications in Banking & Fintech
-🌍 Continuous learning & collaboration
-🚀 I am eager to take on opportunities in AI, Data Science, and Fintech, where I can apply my skills, grow as a professional, and contribute to impactful projects.
-📩 Let’s connect and explore how we can innovate together!
-                </p>
-              </figcaption>
-            </figure>
-            <div class="hire-me">
-  <button class="about-me-btn">Hire Me</button>
-  <div class="hire-links">
-    <a href="mailto:ashmitgithub@gmail.com">📩 Email Me</a>
-    <a href="Ashmit_Prajapati_Resume_New.pdf" target="_blank">📄 View Resume</a>
-    <a href="https://www.linkedin.com/in/ashmitprajapati/" target="_blank">🔗 LinkedIn</a>
-  </div>
-</div>
+    </section>
 
-<style>
-.hire-me { position: relative; display: inline-block; }
-.hire-links {
-  display: none;
-  position: absolute;
-  top: 100%; left: 0;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  padding: 10px;
-}
-.hire-me:hover .hire-links { display: block; }
-.hire-links a {
-  display: block;
-  padding: 5px 10px;
-  color: #333;
-  text-decoration: none;
-}
-.hire-links a:hover { background: #f2f2f2; }
-</style>
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <header class="section-heading"><h2 id="skills-title">Technical skills</h2></header>
+      <div class="skills-grid">
+        <div class="panel"><h3>Programming</h3><p>Python · Java · JavaScript · C++</p></div>
+        <div class="panel"><h3>Frontend</h3><p>HTML5 · CSS3 · React</p></div>
+        <div class="panel"><h3>Backend</h3><p>Node.js · Express · REST APIs</p></div>
+        <div class="panel"><h3>Databases</h3><p>MongoDB · SQL</p></div>
+        <div class="panel"><h3>Machine learning and AI</h3><p>NumPy · Pandas · TensorFlow · Keras · OpenCV</p></div>
+        <div class="panel"><h3>Developer tools</h3><p>VS Code · Git · GitHub · Jupyter Notebook · Postman</p></div>
+      </div>
+    </section>
 
-
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <header class="section-heading">
+        <p class="eyebrow">Portfolio</p>
+        <h2 id="projects-title">Selected projects</h2>
+      </header>
+      <div class="project-grid">
+        <article class="project-card gatherlane" data-project="gatherlane">
+          <div class="project-art" aria-hidden="true"><span>●</span><span>●</span><span>●</span></div>
+          <p class="project-type">Full-stack · Social media</p>
+          <h3>Gatherlane</h3>
+          <p>A social media platform with profiles, a multimedia feed, and real-time direct and group messaging.</p>
+          <ul class="tags" aria-label="Technologies"><li>React</li><li>Express</li><li>MongoDB Atlas</li><li>Socket.IO</li></ul>
+          <div class="project-links">
+            <a href="https://lnkd.in/p/dYg5FwWC" aria-label="Gatherlane on LinkedIn">LinkedIn ↗</a>
+            <a href="https://github.com/githubashmit/Gatherlane-social-media-project" aria-label="Gatherlane on GitHub">GitHub ↗</a>
           </div>
+        </article>
+
+        <article class="project-card coursework" data-project="coursework">
+          <div class="project-art" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span></div>
+          <p class="project-type">Full-stack · Student tools</p>
+          <h3>Student Coursework Management Web</h3>
+          <p>A MERN app for creating, editing, and organizing coursework tasks and tracking their progress.</p>
+          <ul class="tags" aria-label="Technologies"><li>React</li><li>Express</li><li>MongoDB</li><li>Zod</li></ul>
+          <div class="project-links">
+            <a href="https://lnkd.in/p/gkeA4sVk" aria-label="Student Coursework Management on LinkedIn">LinkedIn ↗</a>
+            <a href="https://github.com/githubashmit/Mern-arproject" aria-label="Student Coursework Management on GitHub">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card vision" data-project="vision">
+          <div class="project-art" aria-hidden="true"><span>⌜</span><span>●</span><span>⌟</span></div>
+          <p class="project-type">Python · Computer vision</p>
+          <h3>OpenCV Webcam Face Detection</h3>
+          <p>A desktop app that draws boxes around faces on a live webcam feed, with a mode that displays detection confidence.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>OpenCV</li></ul>
+          <div class="project-links">
+            <a href="https://www.linkedin.com/in/ashmitprajapati/details/projects/" aria-label="OpenCV Webcam Face Detection in LinkedIn projects">LinkedIn ↗</a>
+            <a href="https://github.com/githubashmit/opencv-webcam-face-detection" aria-label="OpenCV Webcam Face Detection on GitHub">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+      <details class="more-projects">
+        <summary>More projects</summary>
+        <ul>
+          <li><a href="https://github.com/githubashmit/Fullstack-recipe-app">Food Recipe App ↗</a></li>
+          <li><a href="https://github.com/githubashmit/Web-development/blob/main/Projects/CSE326/ProjectNo1.html">Blood Donation Website ↗</a></li>
+          <li><a href="https://github.com/githubashmit/cv_project/blob/main/project/real_time_face_detection.py">Real-Time Face Mask Detection ↗</a></li>
+          <li><a href="https://github.com/githubashmit/Machine-learning---1-codes/blob/main/Project/project03.ipynb">Wine Quality Prediction ↗</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <header class="section-heading"><h2 id="experience-title">Experience</h2></header>
+      <article class="panel timeline">
+        <h3>Freelance Prompt Engineer · Outlier</h3>
+        <p>Dec 2024 – Feb 2025 · Remote contract</p>
+        <p>I wrote and refined prompts and reviewed model responses for clarity and adherence to instructions.</p>
+      </article>
+    </section>
+
+    <section class="section" id="education" aria-labelledby="education-title">
+      <header class="section-heading"><h2 id="education-title">Education</h2></header>
+      <div class="about-grid">
+        <article class="panel timeline">
+          <p class="eyebrow"><time datetime="2022">2022</time>–<time datetime="2026">2026</time></p>
+          <h3>B.Tech in Computer Science and Engineering</h3>
+          <p>Lovely Professional University · Punjab, India</p>
+          <dl class="academic-stats">
+            <div><dt>CGPA</dt><dd>6.99/10</dd></div>
+            <div><dt>Equivalent percentage</dt><dd>69.9%</dd></div>
+          </dl>
+        </article>
+        <div class="panel">
+          <h3>Selected coursework</h3>
+          <ul class="tags skills">
+            <li>Data Structures and Algorithms</li><li>Object-Oriented Programming</li><li>Database Management Systems</li>
+            <li>Operating Systems</li><li>Computer Networks</li><li>Software Engineering</li><li>Software Testing and Automation</li>
+            <li>Machine Learning I and II</li><li>Generative AI</li><li>Natural Language Processing</li><li>Computer Vision</li>
+          </ul>
         </div>
-        <div class="skill">
-          <!-- Skill bars (update % according to your CV) -->
-          <div class="skill-box">
-  <span class="title">HTML</span>
-  <div class="skill-bar">
-    <span class="skill-per html"><span class="tooltip">80%</span></span>
-  </div>
-</div>
-
-<div class="skill-box">
-  <span class="title">CSS</span>
-  <div class="skill-bar">
-    <span class="skill-per css"><span class="tooltip">70%</span></span>
-  </div>
-</div>
-
-<div class="skill-box">
-  <span class="title">Java</span>
-  <div class="skill-bar">
-    <span class="skill-per java"><span class="tooltip">70%</span></span>
-  </div>
-</div>
-
-<div class="skill-box">
-  <span class="title">Python</span>
-  <div class="skill-bar">
-    <span class="skill-per python"><span class="tooltip">60%</span></span>
-  </div>
-</div>
-
-<div class="skill-box">
-  <span class="title">JavaScript</span>
-  <div class="skill-bar">
-    <span class="skill-per javascript"><span class="tooltip">50%</span></span>
-  </div>
-</div>
-
-<div class="skill-box">
-  <span class="title">MERN Stack</span>
-  <div class="skill-bar">
-    <span class="skill-per mern"><span class="tooltip">70%</span></span>
-  </div>
-</div>
-
-<div class="skill-box">
-  <span class="title">Git</span>
-  <div class="skill-bar">
-    <span class="skill-per git"><span class="tooltip">60%</span></span>
-  </div>
-</div>
-
-<div class="skill-box">
-  <span class="title">numpy</span>
-  <div class="skill-bar">
-    <span class="skill-per numpy"><span class="tooltip">65%</span></span>
-  </div>
-</div>
-
+      </div>
+      <h3 class="subheading">Academic projects and achievements</h3>
+      <div class="skills-grid">
+        <article class="panel"><h3>Capstone Project I</h3><p>Grade <strong>A+</strong></p></article>
+        <article class="panel"><h3>Capstone Project II</h3><p>Grade <strong>A+</strong></p></article>
+        <article class="panel"><h3>Deep Learning</h3><p>NPTEL coursework · IIT Ropar · Nov 2025</p></article>
       </div>
     </section>
 
-    <!-- ==================== PROJECTS ==================== -->
-<section class="section" id="projects">
-  <div class="top-header"><h1>Projects</h1></div>
-  <div class="project-container">
-    <!-- Project 1 -->
-    <div class="project-box">
-      <i class="uil uil-briefcase-alt"></i>
-      <h3>Flipkart web design using HTML/CSS</h3>
-      <label><a href="https://github.com/githubashmit/Flipkart-Clone" target="_blank">View on GitHub</a></label>
-    </div>
-    <!-- Project 2 -->
-    <div class="project-box">
-      <i class="uil uil-briefcase-alt"></i>
-      <h3>Blood Donation Website using HTML/CSS</h3>
-      <label><a href="https://github.com/githubashmit/Web-development/blob/main/Projects/CSE326/ProjectNo1.html" target="_blank">View on GitHub</a></label>
-    </div>
-    <!-- Project 3 -->
-    <div class="project-box">
-      <i class="uil uil-briefcase-alt"></i>
-      <h3>Real Time Face Mask Detection</h3>
-      <label><a href="https://github.com/githubashmit/cv_project/blob/main/project/real_time_face_detection.py" target="_blank">View on GitHub</a></label>
-      <label><a href="https://www.linkedin.com/posts/ashmitprajapati_facialrecognition-computervision-deeplearning-activity-7372510756149448704-npy_?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD8Zso4BGJKo75ubLb-pzjOUIFP6WrGSfd0" target="_blank">View on LinkedIn</a></label>
-    </div>
-    <!-- Project 4 -->
-    <div class="project-box">
-      <i class="uil uil-briefcase-alt"></i>
-      <h3>Wine Quality Prediction</h3>
-      <label><a href="https://github.com/githubashmit/Machine-learning---1-codes/blob/main/Project/project03.ipynb" target="_blank">View on GitHub</a></label>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== WORK EXPERIENCE ==================== -->
-<section class="section" id="experience">
-  <div class="top-header"><h1>Work Experience</h1></div>
-  <div class="project-container">
-    <!-- Work 1 -->
-    <div class="project-box">
-      <i class="uil uil-suitcase"></i>
-      <h3>Student Course Work Management App</h3>
-      <label>
-        <a href="https://www.linkedin.com/posts/ashmitprajapati_student-course-work-management-app-project-activity-7361049113045454850-0mBm?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD8Zso4BGJKo75ubLb-pzjOUIFP6WrGSfd0" target="_blank">
-          View on LinkedIn
-        </a>
-      </label>
-    </div>
-  </div>
-</section>
-
-
-    <!-- ==================== CONTACT ==================== -->
-<!-- ==================== CONTACT ==================== -->
-<section class="section" id="contact">
-  <div class="top-header">
-    <h1>Let's Work Together</h1>
-    <span>Do you have a project in mind? Contact me here</span>
-  </div>
-  <div class="row">
-    <div class="col">
-      <div class="contact-info">
-        <h2>Find Me <i class="uil uil-corner-right-down"></i></h2>
-        <p><i class="uil uil-envelope"></i> ashmitgithub@gmail.com</p>
-        <p><i class="uil uil-phone"></i> +91 9335345044</p>
+    <section class="section" id="certifications" aria-labelledby="certifications-title">
+      <header class="section-heading"><h2 id="certifications-title">Certifications</h2></header>
+      <div class="about-grid">
+        <article class="panel"><h3>Data Structures and Algorithms in Java</h3><p>Board Infinity · July 2024</p></article>
+        <article class="panel"><h3>Web Design (HTML, CSS, JavaScript)</h3><p>CipherSchools · January 2023</p></article>
       </div>
-    <!-- </div>
-    <div class="col">
-      <div class="form-control">
-        <div class="form-inputs">
-          <input type="text" class="input-field" placeholder="Your Name" id="name">
-          <input type="email" class="input-field" placeholder="Your Email" id="email">
-        </div>
-        <div class="text-area">
-          <input type="text" class="input-subject" placeholder="Subject" id="subject">
-          <textarea placeholder="Message" id="message"></textarea>
-        </div>
-        <div class="form-button">
-          <button class="btn" onclick="sendEmail()">Send <i class="uil uil-message"></i></button>
-        </div>
+    </section>
+
+    <section class="section" id="github" aria-labelledby="github-title">
+      <header class="section-heading"><h2 id="github-title">GitHub</h2></header>
+      <div class="panel">
+        <a class="button secondary" href="https://github.com/githubashmit">View @githubashmit ↗</a>
+        <ul class="repository-list" id="repositories">
+          <li><a href="https://github.com/githubashmit/Gatherlane-social-media-project">Gatherlane <span>Social media platform</span></a></li>
+          <li><a href="https://github.com/githubashmit/Mern-arproject">Student Coursework Management <span>MERN application</span></a></li>
+          <li><a href="https://github.com/githubashmit/opencv-webcam-face-detection">OpenCV Webcam Face Detection <span>Python desktop application</span></a></li>
+        </ul>
       </div>
-    </div>
-  </div> -->
-</section>
+    </section>
 
+    <section class="section" id="resume" aria-labelledby="resume-title">
+      <header class="section-heading"><h2 id="resume-title">Resume</h2></header>
+      <div class="panel resume-panel">
+        <div class="actions">
+          <a class="button primary" data-resume-link href="./assets/resume.pdf" download="Ashmit_Prajapati_CV.pdf">Download resume ↓</a>
+          <a class="button secondary" data-resume-link href="./assets/resume.pdf" target="_blank" rel="noopener">View PDF ↗</a>
+        </div>
+        <details id="resume-preview"><summary>Preview resume</summary></details>
+      </div>
+    </section>
 
-
-
-
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 id="contact-title">Let's work together.</h2>
+        </div>
+        <address class="contact-links">
+          <span>India</span>
+          <a href="https://github.com/githubashmit">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/ashmitprajapati/">LinkedIn ↗</a>
+          <a href="mailto:ashmitgithub@gmail.com">ashmitgithub@gmail.com ↗</a>
+          <a href="tel:+919335345044">+91 93353 45044 ↗</a>
+        </address>
+      </div>
+      <form class="panel contact-form" hidden>
+        <label>Full name <input name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Email address <input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>Subject <input name="subject" required maxlength="150"></label>
+        <label>Message <textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+        <div><button class="button primary" type="submit">Open email draft</button></div>
+        <p role="status" class="form-status"></p>
+      </form>
+    </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer>
-    <div class="middle-footer">
-      <ul class="footer-menu">
-        <li class="footer_menu_list"><a href="#home">Home</a></li>
-        <li class="footer_menu_list"><a href="#about">About</a></li>
-        <li class="footer_menu_list"><a href="#projects">Projects</a></li>
-        <li class="footer_menu_list"><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-social-icons">
-      <!-- Footer social links (optional duplicates of top) -->
-      <a href="https://github.com/githubashmit" target="_blank" class="icon"><i class="uil uil-github-alt"></i></a>
-      <a href="https://www.linkedin.com/in/ashmitprajapati/" target="_blank" class="icon"><i class="uil uil-linkedin-alt"></i></a>
-      <a href="#" target="_blank" class="icon"><i class="uil uil-instagram"></i></a>
-    </div>
-    <div class="bottom-footer">
-      <p>&copy; 2025 Ashmit Prajapati</p>
-    </div>
+  <footer class="shell site-footer">
+    <div><p>© <span id="copyright-year">2026</span> Ashmit Prajapati</p><p>Software development · Full-stack web · Machine learning</p></div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a>
+      <a href="https://github.com/githubashmit">GitHub</a>
+      <a href="https://www.linkedin.com/in/ashmitprajapati/">LinkedIn</a>
+      <a href="mailto:ashmitgithub@gmail.com">Email</a>
+    </nav>
+    <a href="#home">Back to top ↑</a>
   </footer>
-
-</div>
-
-<script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-<script src="https://unpkg.com/scrollreveal"></script>
-<script src="./script.js"></script>
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+    <form method="dialog"><button class="button secondary" type="submit" aria-label="Close project details">Close</button></form>
+    <h2 id="project-dialog-title"></h2>
+    <p data-project-objective></p>
+    <h3>Features and contributions</h3>
+    <ul data-project-features></ul>
+    <ul class="tags" data-project-technologies aria-label="Technologies"></ul>
+    <div class="project-links" data-project-links></div>
+  </dialog>
 </body>
 </html>
