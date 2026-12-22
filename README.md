@@ -2,6 +2,10 @@
 
 A responsive portfolio built with HTML, CSS, and vanilla JavaScript. It presents my full-stack and computer vision projects, work experience, education, certifications, and CV.
 
+## Live portfolio
+
+[Visit the live portfolio](https://githubashmit.github.io/Portfolio/)
+
 ## Featured projects
 
 | Project | What it does |
