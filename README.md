@@ -36,7 +36,7 @@ Raised block-letter styling highlights the intro name, hero name, and Projects h
 
 Intro integration is in **Portfolio 2/js/intro.js** and **Portfolio 2/css/intro.css**. A startup watchdog restores access if initialization fails. The portfolio also stays accessible when JavaScript is disabled.
 
-Sections are presented as animated slides with wheel, swipe, keyboard, Previous/Next, and navigation controls. Longer slides keep internal scrolling for access to all content. Slide controls are in **Portfolio 2/js/slides.js** and **Portfolio 2/css/slides.css**. The intro includes an original AI-generated cartoon lion in a roaring pose with a brief visual roar animation.
+Sections are presented as animated slides with wheel, swipe, keyboard, Previous/Next, and navigation controls. Longer slides keep internal scrolling for access to all content. Slide controls are in **Portfolio 2/js/slides.js** and **Portfolio 2/css/slides.css**. The intro includes an original AI-generated cartoon lion in a frame-animated roar with changing jaw, head, and mane poses. Reduced-motion visitors receive a still version.
 
 ## Maintain the site
 
