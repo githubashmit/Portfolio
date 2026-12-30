@@ -119,7 +119,7 @@ html.intro-pending { overflow: hidden; }
 .avatar-turntable { position: absolute; inset: 0; transform-style: preserve-3d; animation: avatar-rotation 5.5s 1.1s linear both; }
 @keyframes avatar-rotation { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
 
-.portfolio-companion { position: fixed; right: 14px; bottom: 22px; width: 150px; height: 240px; z-index: 10; perspective: 700px; transform: scale(.65); transform-origin: bottom right; pointer-events: none; }
+.portfolio-companion { position: fixed; right: 14px; bottom: 22px; width: 150px; height: 240px; z-index: 10; perspective: 700px; transform: none; transform-origin: bottom right; pointer-events: none; }
 .portfolio-companion .avatar-turntable { height: 220px; animation: avatar-rotation 12s linear infinite; }
 .portfolio-companion .character-shadow { bottom: 20px; }
 .companion-toggle { position: absolute; left: 36px; bottom: -12px; min-width: 80px; min-height: 36px; border: 1px solid #657eae; border-radius: 5px; color: #dfedff; background: #121e36ed; font: 16px system-ui, sans-serif; cursor: pointer; pointer-events: auto; }
@@ -134,15 +134,15 @@ html.intro-pending { overflow: hidden; }
 .rocket-flame { position: absolute; top: 70px; left: 7px; width: 22px; height: 65px; background: linear-gradient(#fff3b6, #ffb85d 35%, #b887ff88 70%, transparent); clip-path: polygon(0 0, 100% 0, 77% 65%, 50% 100%, 23% 65%); animation: rocket-flame .22s ease-in-out infinite alternate; filter: drop-shadow(0 0 12px #ffb85d); }
 @keyframes rocket-flight { 0% { transform: translate(10vw, 110dvh) rotate(-10deg); opacity: 0; } 8% { opacity: 1; } 45% { transform: translate(35vw, 60dvh) rotate(-4deg); opacity: 1; } 98% { transform: translate(calc(73vw - 30px), calc(27dvh - 40px)) rotate(0); opacity: 1; } 100% { transform: translate(calc(73vw - 30px), calc(27dvh - 40px)) rotate(0); opacity: 0; } }
 @keyframes rocket-flame { to { scale: .85 1.2; opacity: .75; } }
-@media (max-width: 39rem) { .portfolio-companion { right: 6px; bottom: 14px; transform: scale(.48); } }
+@media (max-width: 39rem) { .portfolio-companion { right: 6px; bottom: 14px; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-companion * { animation: none !important; }
   .portfolio-companion .avatar-turntable { transform: none; }
   .companion-toggle { display: none; }
   .intro-rocket { display: none; }
 }
-.companion-toggle { min-height: 48px; transform: scale(1.5); transform-origin: center bottom; }
-@media (max-width: 39rem) { .companion-toggle { transform: scale(2); } }
+.companion-toggle { min-height: 44px; }
+
 
 .character-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; backface-visibility: hidden; filter: drop-shadow(0 5px 10px #050b2099); }
 .character-image-front { transform: translateZ(1px); }
@@ -158,4 +158,82 @@ html.intro-pending { overflow: hidden; }
 }
 @media (max-width: 39rem) {
   #intro-name.dimensional-text, .hero #hero-title.dimensional-text, .hero #hero-title.dimensional-text span { letter-spacing: -.06em; }
+}
+
+/* Keep cinematic copy readable against the detailed city environment. */
+.intro-identity {
+  position: absolute;
+  left: 6%;
+  top: 50%;
+  width: min(57%, 760px);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  transform: translateY(-50%);
+  border: 1px solid #9bbcf26b;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #070f24f5, #10213fed);
+  box-shadow: 0 20px 70px #01061680;
+}
+.intro-invitation {
+  color: #ffe6a5;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: .09em;
+  margin-bottom: 1rem;
+  animation: none;
+  text-shadow: 0 2px 3px #0008;
+}
+#intro-name { font-size: clamp(3rem, 5.8vw, 5.5rem); line-height: 1.08; animation: readable-name .65s .2s both; }
+.intro-title {
+  font-size: clamp(.9rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+  letter-spacing: .05em;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 1.3rem;
+  animation: none;
+}
+.intro-title span { color: #bde9ff; }
+.intro-auto-note { color: #d7e9ff; font-size: .95rem; line-height: 1.5; margin-top: 1rem; animation: none; }
+.intro-skip { font-size: .95rem; color: #fff; background: #0a142cf2; border-color: #b9cdf0; }
+.intro-character { width: min(30vw, 360px); height: min(60vh, 520px); right: 4%; bottom: 10%; scale: 1; perspective: 900px; }
+.portfolio-companion { width: 190px; height: 325px; right: 12px; bottom: 18px; transform: none; }
+.portfolio-companion .avatar-turntable { height: 285px; }
+.portfolio-companion .character-shadow { bottom: 40px; }
+.companion-toggle { left: 50%; bottom: 0; min-width: 90px; transform: translateX(-50%); font-size: 14px; }
+@keyframes readable-name { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 58rem) and (min-width: 40rem) {
+  .portfolio-companion { width: 145px; height: 260px; }
+  .portfolio-companion .avatar-turntable { height: 220px; }
+}
+
+@media (max-width: 39rem) {
+  .intro-identity { left: 1rem; top: 5.4rem; width: calc(100% - 2rem); padding: 1rem; transform: none; border-radius: .8rem; }
+  .intro-invitation { font-size: 1rem; letter-spacing: .045em; margin-bottom: .75rem; }
+  #intro-name { font-size: clamp(2.65rem, 12.5vw, 3.7rem); }
+  .intro-title { font-size: .86rem; margin-top: .85rem; }
+  .intro-title span { padding-inline: .2rem; }
+  .intro-auto-note { font-size: .85rem; margin-top: .6rem; }
+  .intro-character { width: min(56vw, 240px); height: min(38vh, 340px); right: calc(50% - min(28vw, 120px)); bottom: 7%; scale: 1; }
+  .portfolio-companion { width: 125px; height: 230px; right: 6px; bottom: 10px; }
+  .portfolio-companion .avatar-turntable { height: 190px; }
+  .companion-toggle { transform: translateX(-50%); min-width: 78px; min-height: 44px; font-size: 13px; }
+}
+
+@media (max-width: 39rem) and (max-height: 650px) {
+  .intro-identity { top: 4.8rem; padding: .8rem; }
+  .intro-invitation { font-size: .92rem; margin-bottom: .45rem; }
+  #intro-name { font-size: 2.45rem; }
+  .intro-title { margin-top: .55rem; font-size: .8rem; }
+  .intro-auto-note { font-size: .8rem; margin-top: .4rem; }
+  .intro-character { height: 30vh; bottom: 6%; }
+}
+@media (min-width: 40rem) and (max-height: 600px) {
+  .intro-identity { padding: 1rem; }
+  #intro-name { font-size: 2.65rem; }
+  .intro-title { margin-top: .65rem; }
+  .intro-character { height: 70vh; bottom: 8%; }
+  .portfolio-companion { width: 125px; height: 225px; }
+  .portfolio-companion .avatar-turntable { height: 185px; }
 }
