@@ -24,6 +24,12 @@ python -m http.server 8000 --directory "Portfolio 2"
 
 No package installation or build step is required.
 
+## Visual design
+
+The opening scene combines an original AI-generated anime workspace illustration with CSS depth and a native WebGL particle field. Pointer parallax, card tilt, and scene animation support reduced-motion preferences. The scene can be paused and stops animating when it is outside the viewport.
+
+Scene styles are in **Portfolio 2/css/world.css** and scene interactions are in **Portfolio 2/js/world.js**. The optimized background is **Portfolio 2/assets/images/developer-world.webp**. Project previews are stylized illustrations.
+
 ## Maintain the site
 
 | Path | What to update |

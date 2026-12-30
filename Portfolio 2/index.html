@@ -10,9 +10,12 @@
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
   <title>Ashmit Prajapati | Developer Portfolio</title>
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/world.css">
   <script src="./js/script.js" defer></script>
+  <script src="./js/world.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#about">Skip introduction</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#home" aria-label="Ashmit Prajapati, home">AP<span>.</span></a>
@@ -29,13 +32,20 @@
 
   <main class="shell">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow">Developer portfolio</p>
+      <div class="world-scene" aria-hidden="true">
+        <img class="world-art" src="./assets/images/developer-world.webp" alt="" fetchpriority="high">
+        <div class="world-grid"></div>
+        <canvas id="world-particles"></canvas>
+        <div class="world-orbit"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Hello, I'm a software developer</p>
         <h1 id="hero-title">Ashmit <span>Prajapati.</span></h1>
         <p class="hero-role" data-typing>Software Developer | Full Stack Developer | Machine Learning Enthusiast</p>
         <p class="hero-summary">I'm a Computer Science and Engineering graduate from Lovely Professional University with an academic background in machine learning and AI. I enjoy building practical applications and solving real-world problems through code.</p>
         <div class="actions">
-          <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#about">Explore my world <span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
           <a class="button secondary" data-resume-link href="./assets/resume.pdf" download="Ashmit_Prajapati_CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
         </div>
         <div class="socials">
@@ -45,9 +55,11 @@
           <a href="https://www.instagram.com/github._.1007._?igsh=cDRxYzJvN2hnYmIy">Instagram ↗</a>
         </div>
       </div>
-      <div class="portrait">
-        <img src="./assets/images/ashmit-prajapati.jpg" alt="Portrait of Ashmit Prajapati" fetchpriority="high">
+      <div class="scene-controls">
+        <p id="scene-status" role="status">Initializing portfolio system…</p>
+        <button type="button" class="motion-toggle" aria-pressed="false" hidden>Pause scene</button>
       </div>
+      <a class="scroll-cue" href="#about">Scroll to explore <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
@@ -86,7 +98,10 @@
       </header>
       <div class="project-grid">
         <article class="project-card gatherlane" data-project="gatherlane">
-          <div class="project-art" aria-hidden="true"><span>●</span><span>●</span><span>●</span></div>
+          <div class="project-art social-preview" aria-hidden="true">
+            <div class="preview-top"><i></i><i></i><i></i></div>
+            <div class="social-layout"><div class="preview-sidebar"><b></b><b></b><b></b></div><div class="preview-feed"><div class="preview-avatar"></div><div class="preview-picture"></div><div class="preview-lines"></div></div><div class="preview-chat"><b></b><b></b><b></b></div></div>
+          </div>
           <p class="project-type">Full-stack · Social media</p>
           <h3>Gatherlane</h3>
           <p>A social media platform with profiles, a multimedia feed, and real-time direct and group messaging.</p>
@@ -98,7 +113,10 @@
         </article>
 
         <article class="project-card coursework" data-project="coursework">
-          <div class="project-art" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span></div>
+          <div class="project-art task-preview" aria-hidden="true">
+            <div class="preview-top"><i></i><i></i><i></i></div>
+            <div class="task-columns"><div><b></b><b></b><b></b></div><div><b></b><b></b></div><div><b></b></div></div>
+          </div>
           <p class="project-type">Full-stack · Student tools</p>
           <h3>Student Coursework Management Web</h3>
           <p>A MERN app for creating, editing, and organizing coursework tasks and tracking their progress.</p>
@@ -110,7 +128,10 @@
         </article>
 
         <article class="project-card vision" data-project="vision">
-          <div class="project-art" aria-hidden="true"><span>⌜</span><span>●</span><span>⌟</span></div>
+          <div class="project-art face-preview" aria-hidden="true">
+            <div class="preview-top"><i></i><i></i><i></i></div>
+            <div class="face-target"><div class="face-silhouette"></div><div class="face-box"></div><div class="scan-line"></div></div>
+          </div>
           <p class="project-type">Python · Computer vision</p>
           <h3>OpenCV Webcam Face Detection</h3>
           <p>A desktop app that draws boxes around faces on a live webcam feed, with a mode that displays detection confidence.</p>
