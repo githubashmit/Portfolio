@@ -52,33 +52,6 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// Track sections in their displayed order, independent of navigation link order.
-const sections = [...document.querySelectorAll("main > section")];
-const navLinks = [...navigation.querySelectorAll("a")];
-let activeFrame;
-
-function updateActiveSection() {
-  let current = sections[0];
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top > 160) break;
-    current = section;
-  }
-  if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) {
-    current = sections.at(-1);
-  }
-  for (const link of navLinks) {
-    if (link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  }
-}
-
-addEventListener("scroll", () => {
-  cancelAnimationFrame(activeFrame);
-  activeFrame = requestAnimationFrame(updateActiveSection);
-}, { passive: true });
-addEventListener("resize", updateActiveSection);
-updateActiveSection();
-
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {

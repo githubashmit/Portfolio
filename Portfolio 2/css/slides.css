@@ -1,0 +1,51 @@
+/* Each portfolio section occupies one slide, with local overflow for longer content. */
+html.slide-mode, .slide-mode body { height: 100%; overflow: hidden; }
+.slide-mode .site-header { position: fixed; inset: 0 0 auto; z-index: 20; }
+.slide-mode main.shell { position: fixed; inset: var(--slide-header, 73px) 0 56px; width: 100%; margin: 0; overflow: hidden; perspective: 1600px; }
+.slide-mode main > section {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  scrollbar-gutter: stable;
+  padding: clamp(1.5rem, 4vh, 3rem) max(1rem, calc((100% - 72rem) / 2));
+  border: 0;
+}
+.slide-mode main > .hero { display: flex; align-items: center; padding-block: 2rem; }
+.slide-mode .section-heading { margin-bottom: 1.5rem; }
+.slide-mode .hero h1 { font-size: clamp(3.3rem, 6vw, 6rem); }
+.slide-mode .hero .actions { margin-block: 1.3rem 1rem; }
+.slide-mode .hero-summary { font-size: .95rem; }
+.slide-mode .scroll-cue { bottom: 1.2rem; }
+.slide-mode .scene-controls { bottom: 1rem; }
+.slide-active { animation: section-enter .5s cubic-bezier(.2,.7,.2,1) both; }
+.slide-exit { pointer-events: none; animation: section-exit .42s ease both; }
+@keyframes section-enter { from { opacity: 0; transform: translateX(calc(var(--slide-direction, 1) * 8%)) rotateY(calc(var(--slide-direction, 1) * -3deg)); } to { opacity: 1; transform: none; } }
+@keyframes section-exit { to { opacity: 0; transform: translateX(calc(var(--slide-direction, 1) * -5%)); } }
+.slide-controls { position: fixed; bottom: 0; left: 0; right: 0; height: 56px; z-index: 21; display: flex; align-items: center; justify-content: center; gap: 1rem; border-top: 1px solid var(--border); color: var(--text); background: var(--background); }
+.slide-controls button { border: 1px solid var(--border); color: var(--text); background: var(--panel); border-radius: .4rem; min-height: 36px; padding: .3rem .8rem; font: inherit; font-size: .8rem; cursor: pointer; }
+.slide-controls button:disabled { opacity: .35; cursor: default; }
+.slide-position { min-width: 10rem; text-align: center; font-size: .8rem; }
+.slide-mode .site-footer { margin-top: 2rem; }
+.slide-mode .portfolio-companion { bottom: 68px; }
+@media (max-width: 58rem) {
+  .slide-mode .navigation.is-open { position: absolute; top: 100%; left: 0; padding: 1rem; background: var(--background); border-bottom: 1px solid var(--border); gap: 1rem; }
+}
+@media (max-width: 39rem) {
+  .slide-mode main > .hero { display: block; padding-top: 2rem; padding-bottom: 6rem; }
+  .slide-mode .hero-copy { position: relative; z-index: 1; }
+  .slide-mode .world-art { object-position: 76% 50%; }
+  .slide-mode .scene-controls { bottom: 1.2rem; }
+  .slide-mode .hero-role { min-height: 3rem; }
+  .slide-mode .hero h1 { font-size: clamp(3.2rem, 13vw, 4rem); }
+  .slide-controls { gap: .45rem; }
+  .slide-position { min-width: 8rem; }
+}
+@media (max-height: 650px) { .slide-mode main > .hero { display: block; padding-bottom: 5rem; } }
+@media (prefers-reduced-motion: reduce) { .slide-active, .slide-exit { animation: none; } }
