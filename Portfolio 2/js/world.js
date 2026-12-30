@@ -185,3 +185,14 @@
     canvas.hidden = true;
   }
 })();
+
+// The floating character stays available across sections with an independent pause control.
+const companion = document.querySelector(".portfolio-companion");
+const companionToggle = companion.querySelector(".companion-toggle");
+companionToggle.hidden = false;
+companionToggle.addEventListener("click", () => {
+  const paused = companion.classList.toggle("is-paused");
+  companionToggle.setAttribute("aria-pressed", String(paused));
+  companionToggle.setAttribute("aria-label", paused ? "Play character animation" : "Pause character animation");
+  companionToggle.textContent = paused ? "Play" : "Pause";
+});

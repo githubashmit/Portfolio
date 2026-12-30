@@ -1,13 +1,6 @@
 /* Enable before first paint. A failed or blocked script leaves the portfolio visible. */
 (() => {
   const root = document.documentElement;
-  const sessionKey = "ashmit-portfolio-intro-v2-seen";
-  try {
-    if (sessionStorage.getItem(sessionKey) === "true") return;
-  } catch {
-    // The intro remains skippable when session storage is unavailable.
-  }
-
   root.classList.add("intro-pending");
   let finished = false;
   let closing = false;
@@ -36,11 +29,6 @@
       overlay.removeEventListener("keydown", onKey);
     }
     background.forEach(element => { element.inert = false; });
-    try {
-      sessionStorage.setItem(sessionKey, "true");
-    } catch {
-      // Completion still works without storage.
-    }
     if (closing) {
       let target = document.querySelector(".brand");
       try {
@@ -78,10 +66,11 @@
       { time: 4400, x: .8, y: .25, color: 1 },
       { time: 5000, x: .5, y: .18, color: 2 },
       { time: 5550, x: .3, y: .42, color: 3 },
-      { time: 6000, x: .73, y: .4, color: 0 }
+      { time: 5900, x: .73, y: .27, color: 2, size: .48, count: 180, life: 1.8 }
     ];
     const particles = [];
     let previous = started;
+    let blast = null;
 
     function resize() {
       const ratio = Math.min(devicePixelRatio || 1, 1.5);
@@ -103,28 +92,40 @@
       for (const burst of bursts) {
         if (burst.fired || elapsed < burst.time) continue;
         burst.fired = true;
-        const radius = Math.min(innerWidth, innerHeight) * .13;
-        for (let i = 0; i < 38; i++) {
-          const angle = i / 38 * Math.PI * 2;
+        const radius = Math.min(innerWidth, innerHeight) * (burst.size || .13);
+        if (burst.size) blast = { started: now, x: innerWidth * burst.x, y: innerHeight * burst.y };
+        for (let i = 0; i < (burst.count || 38); i++) {
+          const angle = i / (burst.count || 38) * Math.PI * 2;
           const speed = radius * (.7 + Math.random() * .6);
           particles.push({
             x: innerWidth * burst.x, y: innerHeight * burst.y,
             vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-            age: 0, color: colors[burst.color]
+            age: 0, life: burst.life || 1.5, color: burst.size ? colors[i % colors.length] : colors[burst.color]
           });
         }
       }
       for (const particle of particles) {
         particle.age += delta;
-        if (particle.age > 1.5) continue;
+        if (particle.age > particle.life) continue;
         particle.x += particle.vx * delta;
         particle.y += particle.vy * delta;
         particle.vy += 32 * delta;
-        context.globalAlpha = Math.max(0, 1 - particle.age / 1.5) * .85;
+        context.globalAlpha = Math.max(0, 1 - particle.age / particle.life) * .85;
         context.fillStyle = particle.color;
         context.beginPath();
         context.arc(particle.x, particle.y, 1.8, 0, Math.PI * 2);
         context.fill();
+      }
+      if (blast) {
+        const age = (now - blast.started) / 1000;
+        if (age < 1.3) {
+          context.globalAlpha = (1 - age / 1.3) * .6;
+          context.strokeStyle = "#ffd5a0";
+          context.lineWidth = 2;
+          context.beginPath();
+          context.arc(blast.x, blast.y, 15 + age * Math.min(innerWidth, innerHeight) * .4, 0, Math.PI * 2);
+          context.stroke();
+        }
       }
       context.globalAlpha = 1;
       particleFrame = requestAnimationFrame(render);

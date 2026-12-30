@@ -30,7 +30,7 @@ The opening scene combines an original AI-generated anime workspace illustration
 
 Scene styles are in **Portfolio 2/css/world.css** and scene interactions are in **Portfolio 2/js/world.js**. The optimized background is **Portfolio 2/assets/images/developer-world.webp**. Project previews are stylized illustrations.
 
-The full-screen opening sequence runs once per browser session and automatically reveals the portfolio after about eight seconds. An original articulated cartoon developer waves as canvas fireworks burst over the animated environment. Skip and Escape open the portfolio immediately. Reduced-motion preferences disable the animation and open the portfolio after a brief identity display.
+The full-screen opening sequence replays on every page load and refresh and automatically reveals the portfolio after about eight seconds. An original cartoon developer rotates through 360 degrees while a rocket flies into a large particle burst. A floating developer character continues rotating across portfolio sections, with a pause control. Skip and Escape open the portfolio immediately. Reduced-motion preferences disable the animation and open the portfolio after a brief identity display.
 
 Intro integration is in **Portfolio 2/js/intro.js** and **Portfolio 2/css/intro.css**. A startup watchdog restores access if initialization fails. The portfolio also stays accessible when JavaScript is disabled.
 
