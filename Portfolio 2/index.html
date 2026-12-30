@@ -9,12 +9,42 @@
   <meta property="og:description" content="Full-stack and computer vision projects, technical skills, and academic background.">
   <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
   <title>Ashmit Prajapati | Developer Portfolio</title>
+  <script src="./js/intro.js"></script>
+  <link rel="stylesheet" href="./css/intro.css">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/world.css">
   <script src="./js/script.js" defer></script>
   <script src="./js/world.js" defer></script>
 </head>
 <body>
+  <div class="cinematic-intro" id="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-name" aria-describedby="intro-description">
+    <div class="intro-environment" aria-hidden="true">
+      <div class="intro-camera">
+        <img class="intro-backdrop" src="./assets/images/developer-world.webp" alt="">
+        <div class="intro-city">
+          <i style="--x:3%;--h:48%;--z:-220px"></i><i style="--x:16%;--h:68%;--z:-120px"></i>
+          <i style="--x:32%;--h:42%;--z:-180px"></i><i style="--x:62%;--h:60%;--z:-240px"></i>
+          <i style="--x:78%;--h:72%;--z:-160px"></i><i style="--x:92%;--h:44%;--z:-80px"></i>
+        </div>
+        <div class="intro-floor"></div>
+        <div class="intro-hologram"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="intro-fog"></div>
+      <div class="intro-lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro-vignette"></div>
+    </div>
+    <div class="intro-top">
+      <span class="intro-monogram" aria-hidden="true">AP.</span>
+      <button class="intro-skip" type="button">Skip intro ↗</button>
+    </div>
+    <div class="intro-identity">
+      <p class="intro-invitation" id="intro-description">Enter my digital world</p>
+      <h2 id="intro-name">Ashmit <span>Prajapati.</span></h2>
+      <p class="intro-title">Software developer <span aria-hidden="true">/</span> B.Tech CSE</p>
+      <button class="intro-enter" type="button">Enter portfolio <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="intro-bottom" aria-hidden="true"><div class="intro-progress"></div></div>
+  </div>
   <a class="skip-link" href="#about">Skip introduction</a>
   <header class="site-header">
     <div class="shell header-inner">

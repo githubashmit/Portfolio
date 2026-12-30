@@ -30,6 +30,10 @@ The opening scene combines an original AI-generated anime workspace illustration
 
 Scene styles are in **Portfolio 2/css/world.css** and scene interactions are in **Portfolio 2/js/world.js**. The optimized background is **Portfolio 2/assets/images/developer-world.webp**. Project previews are stylized illustrations.
 
+The full-screen opening sequence runs once per browser session. Enter and Skip are available immediately, Escape skips the scene, and reduced-motion preferences show the identity without camera movement. The seven-second reveal uses the existing illustration with animated CSS 3D layers, fog, and lights. Visitors enter the portfolio using either control.
+
+Intro integration is in **Portfolio 2/js/intro.js** and **Portfolio 2/css/intro.css**. A startup watchdog restores access if initialization fails. The portfolio also stays accessible when JavaScript is disabled.
+
 ## Maintain the site
 
 | Path | What to update |
