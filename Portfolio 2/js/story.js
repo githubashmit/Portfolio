@@ -7,7 +7,7 @@
   tools.className = "story-tools";
   tools.setAttribute("role", "group");
   tools.setAttribute("aria-label", "Presentation options");
-  tools.innerHTML = '<button type="button" data-book-view aria-pressed="false">Book view</button><button type="button" data-story-sound aria-pressed="false">Sound off</button>';
+  tools.innerHTML = '<button type="button" data-book-view aria-pressed="false">Book view</button><button type="button" data-gallery-view aria-pressed="false">Gallery view</button><button type="button" data-story-sound aria-pressed="false">Sound off</button>';
   document.body.append(tools);
   const status = document.createElement("p");
   status.className = "story-tool-status";
@@ -16,28 +16,35 @@
   const bookButton = tools.querySelector("[data-book-view]");
   const soundButton = tools.querySelector("[data-story-sound]");
 
-  function bookView(enabled) {
-    root.classList.toggle("book-view", enabled);
-    bookButton.setAttribute("aria-pressed", String(enabled));
-    bookButton.textContent = enabled ? "Standard view" : "Book view";
+  const galleryButton = tools.querySelector("[data-gallery-view]");
+  function presentation(mode) {
+    root.classList.toggle("book-view", mode === "book");
+    root.classList.toggle("gallery-view", mode === "gallery");
+    bookButton.setAttribute("aria-pressed", String(mode === "book"));
+    bookButton.textContent = mode === "book" ? "Standard view" : "Book view";
+    galleryButton.setAttribute("aria-pressed", String(mode === "gallery"));
+    galleryButton.textContent = mode === "gallery" ? "Standard view" : "Gallery view";
     dispatchEvent(new Event("resize"));
+    document.dispatchEvent(new CustomEvent("portfolio:presentation-change", { detail: { mode } }));
   }
 
   try {
-    bookView(localStorage.getItem("portfolio-book-view") === "true");
+    const stored = localStorage.getItem("portfolio-presentation");
+    presentation(stored || (localStorage.getItem("portfolio-book-view") === "true" ? "book" : "standard"));
   } catch {
-    bookView(false);
+    presentation("standard");
   }
 
-  bookButton.addEventListener("click", () => {
-    const enabled = !root.classList.contains("book-view");
-    bookView(enabled);
+  function choosePresentation(mode) {
+    presentation(mode);
     try {
-      localStorage.setItem("portfolio-book-view", String(enabled));
+      localStorage.setItem("portfolio-presentation", mode);
     } catch {
-      // The current presentation can still change when storage is unavailable.
+      // The current presentation still works when storage is unavailable.
     }
-  });
+  }
+  bookButton.addEventListener("click", () => choosePresentation(root.classList.contains("book-view") ? "standard" : "book"));
+  galleryButton.addEventListener("click", () => choosePresentation(root.classList.contains("gallery-view") ? "standard" : "gallery"));
 
   const chapters = [
     ["about", "Story"],

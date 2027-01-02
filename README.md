@@ -44,6 +44,12 @@ The Book view control adds optional book framing to the existing portfolio. Sect
 
 These enhancements live in **Portfolio 2/js/story.js** and **Portfolio 2/css/story.css**. The butterfly artwork comes from the asset URL in the supplied Once Upon a Design reference and is stored locally at **Portfolio 2/assets/images/story-butterfly.webp**. Project links and contact details continue to use Ashmit's actual portfolio data.
 
+## Gallery presentation
+
+Gallery view adds framed project illustrations, warm lighting, subtle dust, a desktop project rail, and a pointer ring. Large preview expands the existing project illustration in its dialog. The contact section can replay the cinematic. The intro loading status counts its resolved images, and reduced effects are selected automatically for touch devices and reduced-motion preferences.
+
+This adaptation uses the existing portfolio content. The gallery code is in **Portfolio 2/js/gallery.js** and **Portfolio 2/css/gallery.css**. Standard, Book, and Gallery view preferences are saved locally.
+
 ## Maintain the site
 
 | Path | What to update |

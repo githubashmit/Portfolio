@@ -18,7 +18,9 @@
   <script src="./js/script.js?v=8" defer></script>
   <script src="./js/slides.js?v=8" defer></script>
   <script src="./js/world.js?v=3" defer></script>
-  <script src="./js/story.js" defer></script>
+  <script src="./js/story.js?v=9" defer></script>
+  <link rel="stylesheet" href="./css/gallery.css">
+  <script src="./js/gallery.js" defer></script>
 </head>
 <body>
   <div class="cinematic-intro" id="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-name" aria-describedby="intro-description">
@@ -65,7 +67,10 @@
       <p class="intro-title">Software developer <span aria-hidden="true">/</span> B.Tech CSE</p>
       <p class="intro-auto-note">Opening portfolio automatically…</p>
     </div>
-    <div class="intro-bottom" aria-hidden="true"><div class="intro-progress"></div></div>
+    <div class="intro-bottom">
+      <div class="intro-progress" aria-hidden="true"></div>
+      <span class="intro-load-status" role="status">Preparing scene…</span>
+    </div>
   </div>
     <div class="portfolio-companion" aria-label="Animated developer character">
       <div class="character-shadow" aria-hidden="true"></div>
@@ -300,6 +305,7 @@
       <div class="actions letter-actions">
         <button class="button primary" id="write-letter" type="button" hidden>Write me a letter ↗</button>
         <button class="button secondary" id="copy-contact-email" type="button" hidden>Copy email</button>
+        <button class="button secondary" id="replay-cinematic" type="button" hidden>Watch intro again ↺</button>
         <span class="copy-email-status" role="status"></span>
       </div>
       <form class="panel contact-form" hidden>
@@ -330,6 +336,7 @@
         <span data-project-count role="status"></span>
         <button type="button" class="button secondary" data-project-next aria-label="Next project">→</button>
       </nav>
+      <button class="button secondary" id="expand-project-preview" type="button" aria-pressed="false" hidden>Large preview</button>
       <form method="dialog"><button class="button secondary" type="submit" aria-label="Close project details">Close</button></form>
     </div>
     <article class="folio-content">
