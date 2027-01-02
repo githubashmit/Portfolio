@@ -108,33 +108,65 @@ const projectDetails = {
 };
 
 const dialog = document.querySelector("#project-dialog");
+const projectCards = [...document.querySelectorAll("[data-project]")];
+const projectPrevious = dialog.querySelector("[data-project-previous]");
+const projectNext = dialog.querySelector("[data-project-next]");
+let projectIndex = 0;
 
-document.querySelectorAll("[data-project]").forEach(card => {
-  if (typeof dialog.showModal !== "function") return;
+function showProject(index) {
+  const card = projectCards[index];
+  if (!card) return;
+  projectIndex = index;
   const details = projectDetails[card.dataset.project];
   const links = card.querySelector(".project-links");
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "button secondary";
-  button.textContent = "View details";
-  button.addEventListener("click", () => {
-    dialog.querySelector("h2").textContent = card.querySelector("h3").textContent;
-    dialog.querySelector("[data-project-objective]").textContent = details.objective;
-    dialog.querySelector("[data-project-features]").replaceChildren(...details.features.map(feature => {
-      const item = document.createElement("li");
-      item.textContent = feature;
-      return item;
-    }));
-    dialog.querySelector("[data-project-technologies]").replaceChildren(
-      ...[...card.querySelectorAll(".tags li")].map(tag => tag.cloneNode(true))
+  dialog.querySelector("h2").textContent = card.querySelector("h3").textContent;
+  dialog.querySelector("[data-project-objective]").textContent = details.objective;
+  dialog.querySelector("[data-project-features]").replaceChildren(...details.features.map(feature => {
+    const item = document.createElement("li");
+    item.textContent = feature;
+    return item;
+  }));
+  dialog.querySelector("[data-project-technologies]").replaceChildren(
+    ...[...card.querySelectorAll(".tags li")].map(tag => tag.cloneNode(true))
+  );
+  dialog.querySelector("[data-project-links]").replaceChildren(
+    ...[...links.querySelectorAll("a")].map(link => link.cloneNode(true))
+  );
+  dialog.querySelector(".folio-preview").replaceChildren(card.querySelector(".project-art").cloneNode(true));
+  dialog.querySelector("[data-project-count]").textContent = (index + 1) + " / " + projectCards.length;
+  projectPrevious.disabled = index === 0;
+  projectNext.disabled = index === projectCards.length - 1;
+  dialog.scrollTop = 0;
+  if (!dialog.open) dialog.showModal();
+  if (!reducedMotion.matches) {
+    dialog.querySelector(".folio-content").animate(
+      [{ opacity: .4, transform: "translateY(14px) rotate(-1deg)" }, { opacity: 1, transform: "none" }],
+      { duration: 320, easing: "ease-out" }
     );
-    dialog.querySelector("[data-project-links]").replaceChildren(
-      ...[...links.querySelectorAll("a")].map(link => link.cloneNode(true))
-    );
-    dialog.showModal();
+  }
+}
+
+if (typeof dialog.showModal === "function") {
+  projectCards.forEach((card, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button secondary";
+    button.textContent = "View details";
+    button.addEventListener("click", () => showProject(index));
+    card.querySelector(".project-links").append(button);
   });
-  links.append(button);
-});
+  projectPrevious.addEventListener("click", () => showProject(projectIndex - 1));
+  projectNext.addEventListener("click", () => showProject(projectIndex + 1));
+  const browseProjects = document.querySelector("#browse-projects");
+  browseProjects.hidden = false;
+  browseProjects.addEventListener("click", () => showProject(0));
+  dialog.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      showProject(projectIndex + (event.key === "ArrowRight" ? 1 : -1));
+    }
+  });
+}
 
 // Enhance the static repository listings with optional GitHub language metadata.
 const repositorySection = document.querySelector("#github");

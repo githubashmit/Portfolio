@@ -38,6 +38,12 @@ Intro integration is in **Portfolio 2/js/intro.js** and **Portfolio 2/css/intro.
 
 Sections are presented as animated slides with wheel, swipe, keyboard, Previous/Next, and navigation controls. Longer slides keep internal scrolling for access to all content. Slide controls are in **Portfolio 2/js/slides.js** and **Portfolio 2/css/slides.css**. The intro includes an original AI-generated cartoon lion in a frame-animated roar with changing jaw, head, and mane poses. Reduced-motion visitors receive a still version.
 
+## Storybook features
+
+The Book view control adds optional book framing to the existing portfolio. Section transitions use page-turn effects with chapter tabs, staggered heading words, and a butterfly. The featured-project dialog supports Previous/Next buttons and arrow keys. Contact opens the existing validated form as a letter and can copy the email address. Optional wind and paper sound effects start only when the visitor enables sound.
+
+These enhancements live in **Portfolio 2/js/story.js** and **Portfolio 2/css/story.css**. The butterfly artwork comes from the asset URL in the supplied Once Upon a Design reference and is stored locally at **Portfolio 2/assets/images/story-butterfly.webp**. Project links and contact details continue to use Ashmit's actual portfolio data.
+
 ## Maintain the site
 
 | Path | What to update |

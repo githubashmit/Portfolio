@@ -1,0 +1,75 @@
+/* Optional book framing enhances the existing sections without changing their content. */
+.story-tools { position: fixed; bottom: 68px; left: 16px; z-index: 24; display: flex; gap: .5rem; }
+.story-tools button { color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: .45rem; font: inherit; font-size: .75rem; min-height: 40px; padding: .45rem .7rem; cursor: pointer; box-shadow: 0 5px 16px #02081624; }
+.story-tools button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.story-tool-status { position: fixed; left: 1rem; bottom: 115px; z-index: 24; max-width: 18rem; font-size: .8rem; background: var(--panel); color: var(--text); border-radius: .4rem; }
+.story-tool-status:empty { display: none; }
+.chapter-tabs { position: fixed; right: 0; top: calc(var(--slide-header, 73px) + 28px); z-index: 15; display: flex; flex-direction: column; gap: .5rem; }
+.chapter-tabs a { color: var(--text); background: var(--panel); border: 1px solid var(--border); border-right: 0; border-left: 3px solid var(--tab-color); border-radius: .4rem 0 0 .4rem; padding: .45rem .7rem; font-size: .72rem; transform: translateX(.2rem); transition: transform .2s; }
+.chapter-tabs a:hover, .chapter-tabs a[aria-current] { transform: translateX(-.4rem); background: color-mix(in srgb, var(--panel) 90%, var(--tab-color)); }
+.chapter-tabs a:nth-child(1) { --tab-color: #86c8ef; }
+.chapter-tabs a:nth-child(2) { --tab-color: #b6a1ea; }
+.chapter-tabs a:nth-child(3) { --tab-color: #79bfc0; }
+.chapter-tabs a:nth-child(4) { --tab-color: #d5b47e; }
+.chapter-tabs a:nth-child(5) { --tab-color: #db9faa; }
+.story-butterfly { position: fixed; top: calc(var(--slide-header, 73px) + 8px); right: 2rem; width: 44px; height: 36px; z-index: 16; pointer-events: none; filter: drop-shadow(0 2px 4px #05091970); transform: rotate(-12deg); }
+.story-butterfly.is-flying { animation: butterfly-flight .65s ease-in-out; }
+@keyframes butterfly-flight {
+  0% { transform: translate(0, 0) rotate(-12deg) scaleX(.6); }
+  35% { transform: translate(-13vw, 8vh) rotate(-35deg) scaleX(1); }
+  65% { transform: translate(-6vw, 3vh) rotate(15deg) scaleX(.35); }
+  100% { transform: translate(0, 0) rotate(-12deg) scaleX(1); }
+}
+.slide-mode main > section { padding-bottom: 6rem; }
+.slide-active { transform-origin: 0 50%; animation-name: chapter-open; }
+.slide-exit { transform-origin: 100% 50%; animation-name: chapter-close; }
+@keyframes chapter-open { from { opacity: .2; transform: translateX(calc(var(--slide-direction, 1) * 4%)) rotateY(calc(var(--slide-direction, 1) * -9deg)); } to { opacity: 1; transform: none; } }
+@keyframes chapter-close { to { opacity: 0; transform: rotateY(calc(var(--slide-direction, 1) * 8deg)) translateX(calc(var(--slide-direction, 1) * -4%)); } }
+.story-word { display: inline-block; }
+.story-revealing .story-word { animation: story-word-in .35s calc(var(--word-index) * 75ms) both; }
+@keyframes story-word-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.book-view main.shell {
+  inset: calc(var(--slide-header, 73px) + 14px) 14px 62px;
+  width: auto;
+  border: 10px solid #263c65;
+  border-left-width: 18px;
+  border-radius: 8px 20px 20px 8px;
+  box-shadow: 0 0 0 1px #7492bf, 0 8px 30px #01071466;
+  background: var(--background);
+}
+.book-view main > section { background: linear-gradient(90deg, color-mix(in srgb, var(--panel) 60%, var(--background)) 0%, var(--background) 48%, color-mix(in srgb, var(--background) 88%, #c8d5f3) 50%, var(--background) 53%); padding-inline: clamp(1rem, 4vw, 4rem); }
+.book-view main > .hero { background: none; }
+.book-view main::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 9px; background: linear-gradient(90deg, #0006, transparent); pointer-events: none; z-index: 3; }
+.book-view .chapter-tabs { right: 14px; }
+.browse-projects { align-self: flex-start; margin-top: .35rem; color: var(--text); background: var(--panel); }
+.project-folio { width: min(42rem, calc(100% - 2rem)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--panel) 80%, var(--border)), 0 25px 90px #0007; }
+.folio-toolbar, .folio-pager { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+.folio-pager { font-size: .8rem; }
+.folio-pager button:disabled { opacity: .35; }
+.folio-preview { margin-top: 1rem; }
+.folio-preview .project-art { height: 10rem; width: 100%; }
+.folio-preview .social-layout { max-width: 18rem; margin-inline: auto; }
+.folio-preview .task-columns { max-width: 20rem; margin-inline: auto; }
+.folio-content { transform-origin: bottom center; }
+.letter-dialog { width: min(40rem, calc(100% - 2rem)); background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 1rem; box-shadow: 0 0 0 6px color-mix(in srgb, var(--panel) 80%, var(--border)), 0 25px 90px #0007; }
+.letter-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: .85rem; color: var(--muted); }
+.letter-dialog h2 { margin-top: 1rem; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.letter-note { margin-top: .75rem; font-size: .9rem; color: var(--muted); }
+.letter-dialog .contact-form { padding: 0; background: none; border: 0; box-shadow: none; }
+.letter-dialog .contact-form::before { display: none; }
+.copy-email-status { font-size: .85rem; color: var(--muted); }
+@media (max-width: 58rem) {
+  .chapter-tabs { display: none; }
+  .story-butterfly { width: 34px; height: 28px; right: .75rem; top: calc(var(--slide-header, 73px) + 5px); }
+}
+@media (max-width: 39rem) {
+  .story-tools { left: 10px; bottom: 64px; gap: .35rem; }
+  .story-tools button { font-size: .7rem; padding: .35rem .55rem; }
+  .book-view main.shell { inset: calc(var(--slide-header, 73px) + 8px) 6px 62px; border-width: 5px; border-left-width: 8px; border-radius: 5px 12px 12px 5px; }
+  .book-view main > section { padding-inline: 1rem; }
+  .folio-toolbar { gap: .4rem; }
+  .folio-pager { gap: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) { .story-revealing .story-word, .story-butterfly.is-flying { animation: none; } }
+.hero #hero-title > .story-word { color: #f1f5ff; }
+@media (prefers-reduced-motion: reduce) { .slide-active, .slide-exit { animation: none; } }

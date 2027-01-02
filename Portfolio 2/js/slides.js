@@ -59,7 +59,7 @@
       incoming.setAttribute("tabindex", "-1");
       incoming.focus({ preventScroll: true });
     }
-    document.dispatchEvent(new CustomEvent("portfolio:slide-change", { detail: { id: incoming.id } }));
+    document.dispatchEvent(new CustomEvent("portfolio:slide-change", { detail: { id: incoming.id, index, changed } }));
   }
 
   function blocked() {

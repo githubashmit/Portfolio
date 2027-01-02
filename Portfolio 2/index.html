@@ -14,9 +14,11 @@
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/world.css">
   <link rel="stylesheet" href="./css/slides.css">
-  <script src="./js/script.js?v=6" defer></script>
-  <script src="./js/slides.js" defer></script>
+  <link rel="stylesheet" href="./css/story.css">
+  <script src="./js/script.js?v=8" defer></script>
+  <script src="./js/slides.js?v=8" defer></script>
   <script src="./js/world.js?v=3" defer></script>
+  <script src="./js/story.js" defer></script>
 </head>
 <body>
   <div class="cinematic-intro" id="cinematic-intro" role="dialog" aria-modal="true" aria-labelledby="intro-name" aria-describedby="intro-description">
@@ -153,6 +155,7 @@
       <header class="section-heading">
         <p class="eyebrow">Portfolio</p>
         <h2 id="projects-title" class="dimensional-text">Selected projects</h2>
+        <button class="button secondary browse-projects" id="browse-projects" type="button" hidden>Browse featured projects ↗</button>
       </header>
       <div class="project-grid">
         <article class="project-card gatherlane" data-project="gatherlane">
@@ -294,6 +297,11 @@
           <a href="tel:+919335345044">+91 93353 45044 ↗</a>
         </address>
       </div>
+      <div class="actions letter-actions">
+        <button class="button primary" id="write-letter" type="button" hidden>Write me a letter ↗</button>
+        <button class="button secondary" id="copy-contact-email" type="button" hidden>Copy email</button>
+        <span class="copy-email-status" role="status"></span>
+      </div>
       <form class="panel contact-form" hidden>
         <label>Full name <input name="name" autocomplete="name" required maxlength="100"></label>
         <label>Email address <input type="email" name="email" autocomplete="email" required maxlength="254"></label>
@@ -315,14 +323,30 @@
     </nav>
     <a href="#home">Back to top ↑</a>
   </footer>
-  <dialog id="project-dialog" aria-labelledby="project-dialog-title">
-    <form method="dialog"><button class="button secondary" type="submit" aria-label="Close project details">Close</button></form>
-    <h2 id="project-dialog-title"></h2>
-    <p data-project-objective></p>
-    <h3>Features and contributions</h3>
-    <ul data-project-features></ul>
-    <ul class="tags" data-project-technologies aria-label="Technologies"></ul>
-    <div class="project-links" data-project-links></div>
+  <dialog id="project-dialog" class="project-folio" aria-labelledby="project-dialog-title">
+    <div class="folio-toolbar">
+      <nav class="folio-pager" aria-label="Featured projects">
+        <button type="button" class="button secondary" data-project-previous aria-label="Previous project">←</button>
+        <span data-project-count role="status"></span>
+        <button type="button" class="button secondary" data-project-next aria-label="Next project">→</button>
+      </nav>
+      <form method="dialog"><button class="button secondary" type="submit" aria-label="Close project details">Close</button></form>
+    </div>
+    <article class="folio-content">
+      <div class="folio-preview" aria-hidden="true"></div>
+      <h2 id="project-dialog-title"></h2>
+      <p data-project-objective></p>
+      <h3>Features and contributions</h3>
+      <ul data-project-features></ul>
+      <ul class="tags" data-project-technologies aria-label="Technologies"></ul>
+      <div class="project-links" data-project-links></div>
+    </article>
+  </dialog>
+  <dialog id="letter-dialog" class="letter-dialog" aria-labelledby="letter-title">
+    <div class="letter-toolbar"><span>To Ashmit Prajapati</span><button class="button secondary" type="button" data-letter-close>Close</button></div>
+    <h2 id="letter-title">Let's create together.</h2>
+    <p class="letter-note">Write your message, then open a draft in your email app.</p>
+    <div class="letter-form-slot"></div>
   </dialog>
 </body>
 </html>
